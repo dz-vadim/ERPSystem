@@ -1,0 +1,61 @@
+from PyQt5.QtWidgets import (QWidget,
+                             QApplication,
+                             QVBoxLayout,
+                             QPushButton,)
+from PyQt5.QtGui import QIcon
+from PyQt5.QtCore import Qt
+import sys
+
+class BaseWindow(QWidget):
+    def __init__(self, header: str, size_x=400, size_y=300) -> None:
+        super().__init__()
+        self.setWindowTitle(header)
+        self.setWindowIcon(QIcon("baseicon.png"))
+        self.setFixedSize(size_x, size_y)
+
+        with open('style.qss', 'r') as style:
+            self.setStyleSheet(style.read())
+
+
+class Drawer:
+    def __init__(self) -> None:
+        self.widget = QWidget()
+        self.widget.setObjectName("drawer-wrapper")
+        self.drawer_layout = QVBoxLayout()
+        self.button_size = 50
+        self.widget.setMinimumWidth(self.button_size)
+        self.widget.setMaximumWidth(self.button_size * 4)
+
+        self.object_widgets = None
+        self.animation = None
+        self.is_moving = False
+
+    def init_layout(self, *widgets) -> None:
+        self.object_widgets = widgets
+
+        self.drawer_layout.setContentsMargins(0,0,0,0)
+        self.drawer_layout.setSpacing(0)
+
+        self.toogle_button = QPushButton("☰")
+        self.toogle_button.setFixedSize(self.button_size, self.button_size)
+        self.toogle_button.setObjectName("toogle-drawer-button")
+        self.toogle_button.clicked.connect(self.toggle_drawer)
+
+        self.drawer_layout.addWidget(self.toogle_button, alignment=Qt.AlignTop)
+        self.drawer_layout.setAlignment(Qt.AlignTop)
+
+        for w in self.object_widgets:
+            button_widget = w.widget
+            button_widget.setFixedHeight(self.button_size)
+            self.drawer_layout.addWidget(button_widget, alignment=Qt.AlignTop)
+
+        self.widget.setLayout(self.drawer_layout)
+
+    def toggle_drawer(self) -> None:
+        pass
+
+if __name__ == "__main__":
+    app = QApplication(sys.argv)
+    window = BaseWindow("Base window")
+    window.show()
+    sys.exit(app.exec_())

@@ -1,0 +1,17 @@
+QWidget {
+    background-color : #2a2b33;
+    color: #fff;
+    font-size: 24px;
+}
+
+QPushButton,
+QLineEdit {
+    border-radius: 6px;
+    border: 1px solid black;
+    margin: 0px;
+    padding: 5px;
+}
+#drawer-wrapper {
+    background-color : #003366;
+    color: #fff;
+}
