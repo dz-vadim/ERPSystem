@@ -3,7 +3,7 @@ from PyQt5.QtWidgets import (QWidget,
                              QVBoxLayout,
                              QPushButton,)
 from PyQt5.QtGui import QIcon
-from PyQt5.QtCore import Qt
+from PyQt5.QtCore import Qt, QPropertyAnimation
 import sys
 
 class BaseWindow(QWidget):
@@ -52,7 +52,30 @@ class Drawer:
         self.widget.setLayout(self.drawer_layout)
 
     def toggle_drawer(self) -> None:
-        pass
+        if self.is_moving:
+            return
+
+        def on_animation_finished() -> None:
+            self.is_moving = False
+
+        self.widget.animation = QPropertyAnimation(self.widget, b"maximumWidth")
+        self.widget.animation.setDuration(200)
+        self.widget.animation.finished.connect(on_animation_finished)
+        self.is_moving = True
+
+        if  self.widget.width() == self.button_size:
+            self.widget.animation.setStartValue(self.button_size)
+            self.widget.animation.setEndValue(self.button_size * 4)
+            self.toogle_button.setText("❌")
+            for w in self.object_widgets:
+                w.widget.setText(w.open_icon)
+        else:
+            self.widget.animation.setStartValue(self.button_size * 4)
+            self.widget.animation.setEndValue(self.button_size)
+            self.toogle_button.setText("☰")
+            for w in self.object_widgets:
+                w.widget.setText(w.close_icon)
+        self.widget.animation.start()
 
 if __name__ == "__main__":
     app = QApplication(sys.argv)

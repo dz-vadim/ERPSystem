@@ -37,13 +37,43 @@ class BusinessERP(BaseWindow):
 
         settings_page_button = QPushButton("⚙️ Settings")
         settings_page_button.setObjectName("settings-button")
-        settings_page_button.clicked.connect(self.open_home_page)
+        settings_page_button.clicked.connect(self.open_settings_page)
         settings_page_button_widget = DrawerButton(settings_page_button, "⚙️ Settings", "⚙️")
 
+        warehouse_page_button = QPushButton("🏣 Warehouse")
+        warehouse_page_button.setObjectName("warehouse-button")
+        warehouse_page_button.clicked.connect(self.open_warehouse_page)
+        warehouse_page_button_widget = DrawerButton(warehouse_page_button, "🏣 Warehouse", "🏣")
+
+        jobs_page_button = QPushButton("📋 Jobs")
+        jobs_page_button.setObjectName("jobs-button")
+        jobs_page_button.clicked.connect(self.open_jobs_page)
+        jobs_page_button_widget = DrawerButton(jobs_page_button, "📋 Jobs", "📋")
+
+        quit_page_button = QPushButton("🚪 Quit")
+        quit_page_button.setObjectName("quit-button")
+        quit_page_button.clicked.connect(self.quit_app)
+        quit_page_button_widget = DrawerButton(quit_page_button, "🚪 Quit", "🚪")
+
         self.drawer.init_layout(home_page_button_widget,
-                                settings_page_button_widget)
+                                warehouse_page_button_widget,
+                                jobs_page_button_widget,
+                                settings_page_button_widget,
+                                quit_page_button_widget)
 
     def open_home_page(self) -> None:
+        pass
+
+    def open_warehouse_page(self) -> None:
+        pass
+
+    def open_jobs_page(self) -> None:
+        pass
+
+    def open_settings_page(self) -> None:
+        pass
+
+    def quit_app(self) -> None:
         pass
 
 if __name__ == '__main__':
